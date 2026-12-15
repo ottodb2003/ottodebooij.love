@@ -909,19 +909,17 @@ section[id]{ scroll-margin-top:72px; }
 .tg-arrow.next{right:1rem}
 
 .tg-counter{
-  position:absolute;
-  left:50%;
-  bottom:10px;
-  transform:translateX(-50%);
-  z-index:21;
-  padding:.25rem .65rem;
-  border:1px solid var(--green);
-  border-radius:999px;
-  background:rgba(255,255,255,.78);
-  color:#111111;
-  font:700 .78rem Arial,sans-serif;
-  box-shadow:0 0 8px rgba(196,196,196,.16);
+  display:flex;
+  align-items:baseline;
+  justify-content:center;
+  gap:.35rem;
+  margin:.2rem auto 0;
+  color:#000;
+  font-size:1.05rem;
+  font-variant-numeric:tabular-nums;
+  line-height:1;
 }
+.tg-counter-total{font:900 clamp(2.8rem,7vw,4.75rem)/1 Arial,sans-serif;letter-spacing:-.065em}
 
 @media(max-width:768px){
   .tg-carousel{
@@ -973,9 +971,77 @@ section[id]{ scroll-margin-top:72px; }
 
 </style>
 <style>
-.k-window{max-width:680px;margin:2rem auto;text-align:center;padding:0 1rem}.k-window-view{height:240px;border:12px solid #444;border-radius:4px;background:#111 url('IMAGE/Kueche/raum.svg') center/auto 100%;box-shadow:inset 0 0 55px #000;display:block}.k-enter{display:inline-block;margin:1rem;color:#222;border:1px solid #777;padding:.6rem 1.4rem;text-decoration:none}.k-scroll{overflow-x:auto;background:#111;max-width:100%;overscroll-behavior-x:contain}.k-room{position:relative;width:2400px;height:780px;background:url('IMAGE/Kueche/raum.svg') center/cover}.k-work{position:absolute;width:105px;height:105px;padding:0;border:0;background:transparent;cursor:zoom-in;filter:drop-shadow(0 0 12px #aaa8);transition:transform .2s}.k-work:hover,.k-work:focus-visible{transform:scale(1.15);z-index:2}.k-work img{width:100%;height:100%;object-fit:contain}.k-room-title{text-align:center}.art-view{position:fixed;inset:0;z-index:30000;background:#111e;color:white;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px}.art-view.open{display:flex}.art-view img{max-width:90vw;max-height:80vh;object-fit:contain}.art-view button{position:absolute;right:20px;top:15px;color:white;background:transparent;border:0;font-size:40px;cursor:pointer}.tg-slide[data-pos="0"]{cursor:zoom-in}.sold-overlay{background:transparent}.sold{color:#777;text-shadow:0 0 8px #fff}
+.k-window{max-width:680px;margin:2rem auto;text-align:center;padding:0 1rem}.k-window-view{height:240px;border:12px solid #444;border-radius:4px;background:radial-gradient(ellipse at 54% 31%,#100a1216,#060c1c77), #111 url('/image/Kueche/raum-nacht.webp') center/cover;box-shadow:inset 0 0 44px #120c08b3;display:block}.k-enter{display:inline-block;margin:1rem;color:#222;border:1px solid #777;padding:.6rem 1.4rem;text-decoration:none}.k-scroll{overflow-x:auto;background:#111;max-width:100%;overscroll-behavior-x:contain}.k-room{position:relative;width:max(1900px,100%);aspect-ratio:2760/1183;background:radial-gradient(ellipse at 54% 29%,#261a170c 0%,#07102148 38%,#02091887 92%), url('/image/Kueche/gebrauchsspuren.svg') center/100% 100% no-repeat, #150e0c url('/image/Kueche/raum-nacht.webp') center/100% 100% no-repeat}.k-work{--display-size:min(calc(var(--size) * 3.75),16cqw);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:var(--display-size);height:var(--display-size);padding:0;border:0;background:transparent;cursor:zoom-in;isolation:isolate}
+.k-work::before{content:"";position:absolute;inset:-34%;z-index:-1;background:radial-gradient(ellipse,#ffca6999 0%,#ff9c465c 30%,#df6f221a 57%,transparent 71%);pointer-events:none}
+.k-work img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 3px #fff6d6) drop-shadow(0 0 10px #ffca66) drop-shadow(0 0 26px #ff9a49e8);transition:transform .2s,filter .2s;pointer-events:none}
+.k-work:hover,.k-work:focus-visible{z-index:2}.k-work:focus-visible{outline:2px solid #f8d58d;outline-offset:2px;border-radius:4px}.k-work:hover img,.k-work:focus-visible img{transform:scale(1.06);filter:drop-shadow(0 0 4px #fffae1) drop-shadow(0 0 13px #ffd489) drop-shadow(0 0 32px #ffa654)}
+@media(prefers-reduced-motion:reduce){.k-work img{transition:none}}
+.k-room-title{text-align:center}.art-view{position:fixed;inset:0;z-index:30000;background:#111e;color:white;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px}.art-view.open{display:flex}.art-view img{max-width:90vw;max-height:80vh;object-fit:contain}.art-view button{position:absolute;right:20px;top:15px;color:white;background:transparent;border:0;font-size:40px;cursor:pointer}.tg-slide[data-pos="0"]{cursor:zoom-in}.sold-overlay{background:transparent}.sold{color:#777;text-shadow:0 0 8px #fff}
 
-.k-controls{display:flex;justify-content:center;gap:12px;margin:12px auto}.k-controls button{font:inherit;color:#333;background:#eee;border:1px solid #888;padding:8px 18px;cursor:pointer}.k-scroll{touch-action:pan-x pan-y}.k-room{height:780px}.art-view img{max-height:75vh}.art-view button:focus-visible{outline:2px solid white}.k-window-view{background-repeat:no-repeat;background-size:cover}.k-window-view:focus-visible,.k-enter:focus-visible{outline:2px solid #555}@media(max-width:768px){.k-room{zoom:.72}.k-window-view{height:180px}.k-scroll{max-height:65vh}.art-view img{max-width:94vw}}
+.k-controls{display:flex;justify-content:center;gap:12px;margin:12px auto}.k-controls button{font:inherit;color:#333;background:#eee;border:1px solid #888;padding:8px 18px;cursor:pointer}.k-scroll{touch-action:pan-x pan-y}.art-view img{max-height:75vh}.art-view button:focus-visible{outline:2px solid white}.k-window-view{background-repeat:no-repeat;background-size:cover;background-position:54% center}.k-window-view:focus-visible,.k-enter:focus-visible{outline:2px solid #555}@media(max-width:768px){.k-room{width:max(1300px,100%)}.k-window-view{height:180px}.art-view img{max-width:94vw}}
+.k-drawer{position:absolute;left:var(--drawer-x);top:var(--drawer-y);width:var(--drawer-width);height:var(--drawer-height)}
+.k-drawer:focus-within,.k-drawer:has(.k-drawer-toggle[aria-expanded="true"]){z-index:3}
+.k-drawer-toggle{position:absolute;inset:0;z-index:3;width:100%;height:100%;padding:0;border:0;border-radius:2px;background:transparent;cursor:pointer;transition:transform .22s ease-out}
+.k-drawer-toggle::before{content:"";position:absolute;inset:-5px -6px}
+.k-drawer-toggle::after{content:"";position:absolute;top:0;left:12%;right:8%;height:2px;border-radius:50%;background:linear-gradient(90deg,transparent,#e3a25490 29%,#ffe39dcf 58%,#da85365e 76%,transparent);box-shadow:0 -1px 6px #e9933f5e}
+.k-drawer-toggle[aria-expanded="true"]::after{opacity:0}
+.k-drawer-toggle:hover,.k-drawer-toggle:focus-visible{outline:1px solid #f8d58d;outline-offset:2px}
+.k-drawer-toggle[aria-expanded="true"]{transform:translateY(98%);background:url('/image/Kueche/raum-nacht.webp') var(--face-position) / var(--face-size) no-repeat;filter:brightness(.79);box-shadow:0 3px 6px #000a}
+.k-drawer-tray{position:absolute;inset:-1px;border:2px solid #38261d;border-radius:2px;background:linear-gradient(#100b08,#312118);box-shadow:inset 0 3px 8px #000}
+.k-drawer-tray:not([hidden]){animation:k-reveal .22s ease-out}
+.k-drawer-tray .k-work{top:auto;bottom:100%;transform:translateX(-50%)}
+@keyframes k-reveal{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.k-drawer-toggle{transition:none}.k-drawer-tray:not([hidden]){animation:none}}
+.k-wall-photo{position:absolute;left:var(--photo-x);top:var(--photo-y);width:var(--photo-width);margin:0;transform:translate(-50%,-50%) rotate(var(--photo-tilt));padding:clamp(2px,.27vw,4px);border:2px ridge #74513a;background:#453324;box-shadow:2px 4px 7px #231307a8;pointer-events:none}
+.k-wall-photo img{display:block;width:100%;height:auto;filter:brightness(.68) sepia(.16) saturate(.82)}
+.k-wall-photo-color img{filter:none}
+.k-wall-photo::after{content:"";position:absolute;inset:3px;background:linear-gradient(137deg,#ffecd439 0%,#fff8dc14 24%,transparent 26%,transparent 50%,#fff1d521 51%,transparent 73%);box-shadow:inset 0 0 0 1px #fff0c431}
+.k-stash{position:absolute;left:var(--x);top:var(--y);width:44px;height:44px;transform:translate(-50%,-50%)}
+.k-stash:focus-within,.k-stash:has(.k-stash-toggle[aria-expanded="true"]){z-index:4}
+.k-stash-toggle{position:absolute;inset:0;width:100%;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer}
+.k-peek{position:absolute;left:calc(50% + var(--peek-x,0px));top:calc(50% + var(--peek-y,0px));width:24px;height:24px;pointer-events:none;filter:drop-shadow(0 0 3px #eaa65263);transform:translate(-50%,-50%) rotate(var(--peek-angle,-8deg))}
+.k-peek img{display:block;width:100%;height:100%;object-fit:contain;clip-path:var(--peek-cut,inset(2% 4% 46% 19%));opacity:.68}
+.k-stash-toggle:hover .k-peek img,.k-stash-toggle:focus-visible .k-peek img{opacity:1}
+.k-stash-toggle[aria-expanded="true"] .k-peek{visibility:hidden}
+.k-stash-clue[aria-expanded="false"]::after,.k-stash-toggle[aria-expanded="true"]::after{content:"";position:absolute;z-index:3;left:50%;top:50%;width:4px;height:4px;transform:translate(-50%,-50%);border-radius:50%;background:#ffe0a9;box-shadow:0 0 5px 1px #eea85bbb;pointer-events:none}
+.k-stash-clue[aria-expanded="false"]::after{opacity:.74}
+.k-stash-clue[aria-expanded="false"]:hover::after,.k-stash-clue[aria-expanded="false"]:focus-visible::after{opacity:1}
+.k-stash-toggle:focus-visible{outline:1px solid #f8d58d;outline-offset:-6px}
+.k-stash-find{position:absolute;bottom:95%;left:0;width:100%;height:62px}
+.k-stash-find:not([hidden]){animation:k-find .18s ease-out}
+.k-stash-find .k-work{top:auto;bottom:0;transform:translateX(-50%)}
+@media(max-width:768px){
+  .k-stash-below .k-stash-find{top:100%;bottom:auto}
+  .k-stash-below .k-stash-find .k-work{top:0;bottom:auto}
+}
+.art-view img[src^="/image/Kueche/full/"]{width:min(94vw,86vh,1100px);max-width:none;max-height:86vh}
+@font-face{font-family:Caveat;src:url('/fonts/caveat-latin-500.woff2') format('woff2');font-weight:500;font-display:swap}
+.k-shopping-note{position:absolute;left:30.2%;top:20.5%;width:clamp(46px,2.7cqw,61px);margin:0;transform:translateX(-50%) rotate(-7deg);box-sizing:border-box;padding:5px 4px 4px;color:#000;background:linear-gradient(157deg,#fff6d22b,transparent 35%,#553b2119 70%,transparent 71%),radial-gradient(ellipse at 93% 85%,#75502c52,transparent 38%),repeating-linear-gradient(transparent 0 6px,#42433729 6px 7px) 0 6px,#b7a480;border-radius:1px 1px 6px 1px;box-shadow:1px 3px 4px #140d09d9,inset 0 -1px 2px #7459388c;font:500 clamp(7px,.42cqw,9px)/7px Caveat,cursive;pointer-events:none}
+.k-shopping-note::before{content:"";position:absolute;left:23%;top:-3px;width:47%;height:7px;transform:rotate(6deg);background:linear-gradient(177deg,#e6cfa385,#a48b6178);box-shadow:0 1px 1px #34271351;clip-path:polygon(2% 6%,98% 0,96% 27%,100% 41%,97% 64%,99% 100%,0 94%,3% 62%,0 45%,4% 26%)}
+.k-shopping-note strong{display:block;font-weight:inherit;white-space:nowrap;transform:rotate(-3deg)}
+.k-shopping-note ul{list-style:none;margin:0;padding:0}
+.k-shopping-note li:nth-child(odd){transform:rotate(2deg)}
+.k-room{container-type:inline-size}
+.k-fragment{position:absolute;left:calc(50% + var(--fragment-x));top:calc(50% + var(--fragment-y));width:var(--fragment-width);height:var(--fragment-height);pointer-events:none}
+.k-foreground{z-index:2;background:url('/image/Kueche/raum-nacht.webp') var(--fragment-position) / var(--fragment-size) no-repeat;clip-path:var(--fragment-clip);filter:brightness(var(--fragment-light,.84))}
+.k-stash-find{z-index:4}
+.k-cookware .k-stash-toggle{z-index:3}
+.k-cookware .k-fragment{opacity:0;transition:opacity .12s ease-out}
+.k-cookware .k-object{z-index:2;transform-origin:70% 76%;transition:transform .32s ease,opacity .12s ease-out}
+.k-cookware .k-object img,.k-cookware .k-clean img{display:block;width:100%;height:100%;filter:brightness(.9)}
+.k-cookware:has([aria-expanded="true"]) .k-fragment{opacity:1}
+.k-pan:has([aria-expanded="true"]) .k-object{transform:translateY(-13%) rotate(-23deg)}
+.k-pot:has([aria-expanded="true"]) .k-object{transform:translate(-27%,-133%) rotate(-19deg)}
+.k-pot .k-find-mouth{z-index:1;left:calc(50% - 2.1cqw);top:calc(50% - .98cqw);width:4.1cqw;height:.65cqw;border-radius:50%;background:radial-gradient(ellipse at 65% 35%,#422d22,#140f0b 73%);box-shadow:0 1px 0 #996844}
+.k-pot .k-stash-find{left:16px;bottom:69%}
+.k-pan .k-stash-find{left:15px;bottom:57%}
+@media(prefers-reduced-motion:reduce){.k-cookware .k-fragment,.k-cookware .k-object{transition:none}}
+.k-stage{position:relative}
+.k-room-guide{position:absolute;z-index:5;left:50%;top:10px;transform:translateX(-50%);box-sizing:border-box;width:max-content;max-width:calc(100% - 20px);margin:0;padding:3px 10px;border-radius:2px;background:#170f0bbd;color:#fff;font-size:.75rem;line-height:1.4;text-align:center;pointer-events:none}
+.k-controls button{display:inline-flex;align-items:center;gap:.5em;min-height:44px;padding:.4rem .9rem;border-color:#846544;border-radius:2px;background:#352719;color:#fff}
+.k-controls button:hover,.k-controls button:focus-visible{background:#594029;outline:2px solid #9a6e3a;outline-offset:2px}
+@keyframes k-find{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.k-stash-find:not([hidden]){animation:none}}
 </style></head>
 
 <body>
@@ -1080,8 +1146,8 @@ section[id]{ scroll-margin-top:72px; }
     </div>
     <button class="tg-arrow prev" type="button" aria-label="Vorheriges Bild">‹</button>
     <button class="tg-arrow next" type="button" aria-label="Nächstes Bild">›</button>
-    <div class="tg-counter" id="tg-counter">1 / 52</div>
   </div>
+  <div class="tg-counter" aria-live="polite"><span id="tg-counter-current">1</span> <strong class="tg-counter-total">/<span id="tg-counter-total">52</span></strong></div>
 </section>
 </div>
 
@@ -1457,7 +1523,92 @@ section[id]{ scroll-margin-top:72px; }
   </div>
 </section>
 
-<section id="kueche" class="page-section app-section"><h2 class="k-room-title">Küchengeräte</h2><p class="k-room-title">Nach links und rechts scrollen · Arbeiten anklicken</p><div class="k-controls"><button type="button" data-kdir="-1" aria-label="Nach links">‹</button><button type="button" data-kdir="1" aria-label="Nach rechts">›</button></div><div class="k-scroll" tabindex="0" aria-label="Küche horizontal erkunden"><div class="k-room"><button class="k-work" style="left:260px;top:245px" data-image="IMAGE/Kueche/full/werk-01.webp" aria-label="BDSM Gazpacho Mixer"><img src="IMAGE/Kueche/thumbs/werk-01.webp" alt="BDSM Gazpacho Mixer" loading="lazy"></button><button class="k-work" style="left:505px;top:257px" data-image="IMAGE/Kueche/full/werk-02.webp" aria-label="Dosenbeil"><img src="IMAGE/Kueche/thumbs/werk-02.webp" alt="Dosenbeil" loading="lazy"></button><button class="k-work" style="left:750px;top:269px" data-image="IMAGE/Kueche/full/werk-03.webp" aria-label="Eifixierer"><img src="IMAGE/Kueche/thumbs/werk-03.webp" alt="Eifixierer" loading="lazy"></button><button class="k-work" style="left:995px;top:245px" data-image="IMAGE/Kueche/full/werk-04.webp" aria-label="Gabelhacke"><img src="IMAGE/Kueche/thumbs/werk-04.webp" alt="Gabelhacke" loading="lazy"></button><button class="k-work" style="left:1240px;top:257px" data-image="IMAGE/Kueche/full/werk-05.webp" aria-label="Handschuentferner"><img src="IMAGE/Kueche/thumbs/werk-05.webp" alt="Handschuentferner" loading="lazy"></button><button class="k-work" style="left:1485px;top:269px" data-image="IMAGE/Kueche/full/werk-06.webp" aria-label="KartoffelScanner"><img src="IMAGE/Kueche/thumbs/werk-06.webp" alt="KartoffelScanner" loading="lazy"></button><button class="k-work" style="left:1730px;top:245px" data-image="IMAGE/Kueche/full/werk-07.webp" aria-label="KirscharomaMicrowave"><img src="IMAGE/Kueche/thumbs/werk-07.webp" alt="KirscharomaMicrowave" loading="lazy"></button><button class="k-work" style="left:1975px;top:257px" data-image="IMAGE/Kueche/full/werk-08.webp" aria-label="KnoblauchZZstampfer"><img src="IMAGE/Kueche/thumbs/werk-08.webp" alt="KnoblauchZZstampfer" loading="lazy"></button><button class="k-work" style="left:305px;top:404px" data-image="IMAGE/Kueche/full/werk-09.webp" aria-label="KuchenformTopf"><img src="IMAGE/Kueche/thumbs/werk-09.webp" alt="KuchenformTopf" loading="lazy"></button><button class="k-work" style="left:550px;top:380px" data-image="IMAGE/Kueche/full/werk-10.webp" aria-label="Maissfilterpissoir"><img src="IMAGE/Kueche/thumbs/werk-10.webp" alt="Maissfilterpissoir" loading="lazy"></button><button class="k-work" style="left:795px;top:392px" data-image="IMAGE/Kueche/full/werk-11.webp" aria-label="Melonensieb"><img src="IMAGE/Kueche/thumbs/werk-11.webp" alt="Melonensieb" loading="lazy"></button><button class="k-work" style="left:1040px;top:404px" data-image="IMAGE/Kueche/full/werk-12.webp" aria-label="Neonazi Eischlucker"><img src="IMAGE/Kueche/thumbs/werk-12.webp" alt="Neonazi Eischlucker" loading="lazy"></button><button class="k-work" style="left:1285px;top:380px" data-image="IMAGE/Kueche/full/werk-13.webp" aria-label="Philosophischer Küchenanstoß"><img src="IMAGE/Kueche/thumbs/werk-13.webp" alt="Philosophischer Küchenanstoß" loading="lazy"></button><button class="k-work" style="left:1530px;top:392px" data-image="IMAGE/Kueche/full/werk-14.webp" aria-label="Salzglaslupe"><img src="IMAGE/Kueche/thumbs/werk-14.webp" alt="Salzglaslupe" loading="lazy"></button><button class="k-work" style="left:1775px;top:404px" data-image="IMAGE/Kueche/full/werk-15.webp" aria-label="Salzwasserfilter"><img src="IMAGE/Kueche/thumbs/werk-15.webp" alt="Salzwasserfilter" loading="lazy"></button><button class="k-work" style="left:2020px;top:380px" data-image="IMAGE/Kueche/full/werk-16.webp" aria-label="Schüttelpfanne"><img src="IMAGE/Kueche/thumbs/werk-16.webp" alt="Schüttelpfanne" loading="lazy"></button><button class="k-work" style="left:2220px;top:400px" data-image="IMAGE/Kueche/full/werk-17.webp" aria-label="Walnut Guillotine"><img src="IMAGE/Kueche/thumbs/werk-17.webp" alt="Walnut Guillotine" loading="lazy"></button></div></div></section>
+<section id="kueche" class="page-section app-section"><h2 class="k-room-title">Finde die Küchenobjekte</h2><div class="k-controls"><button type="button" data-kdir="-1" aria-controls="k-pan"><span aria-hidden="true">←</span> Nach links</button><button type="button" data-kdir="1" aria-controls="k-pan">Nach rechts <span aria-hidden="true">→</span></button></div><div class="k-stage"><p class="k-room-guide" id="k-room-guide">Nach links oder rechts wischen · Auf Lichtpunkte achten</p><div class="k-scroll" id="k-pan" tabindex="0" role="region" aria-label="Küche horizontal erkunden" aria-describedby="k-room-guide"><div class="k-room">
+  <figure class="k-wall-photo" style="--photo-x:47.85%;--photo-y:37.4%;--photo-width:2.45%;--photo-tilt:-1.4deg"><img src="/image/Kueche/wandfoto-portrait.webp" alt="Foto von zwei Personen im Hochformat" width="304" height="540"></figure>
+  <figure class="k-wall-photo k-wall-photo-color" style="--photo-x:59.4%;--photo-y:36.25%;--photo-width:4.1%;--photo-tilt:1deg"><img src="/image/Kueche/wandfoto-ausstellung.webp" alt="Foto einer Veranstaltung mit ausgestellten Zeichnungen" width="540" height="359"></figure>
+  <aside class="k-shopping-note" aria-label="Einkaufsliste am linken Hängeschrank"><strong>Einkaufsliste</strong><ul><li>400 Bier</li><li>2 kg Kartoffeln</li><li>4 Zwiebeln</li><li>1 Bund Lauch</li></ul></aside>
+  <div class="k-stash" style="--x:34.306%;--y:51.864%;--peek-x:13px;--peek-y:-9px;--peek-angle:11deg">
+    <span class="k-fragment k-foreground" aria-hidden="true" style="--fragment-x:-2.1528cqw;--fragment-y:-1.5972cqw;--fragment-width:3.5417cqw;--fragment-height:4.0972cqw;--fragment-clip:polygon(37% 5%,82% 5%,89% 13%,82% 23%,94% 40%,99% 67%,88% 90%,37% 99%,19% 86%,15% 55%,3% 42%,0 24%,8% 13%,23% 7%);--fragment-position:33.333% 53.226%;--fragment-size:2823.529% 1045.763%"></span>
+    <button class="k-stash-toggle k-stash-clue" type="button" aria-label="Hinter dem Tonkrug nachsehen" aria-expanded="false" aria-controls="k-stash-01"><span class="k-peek" aria-hidden="true"><img src="/image/Kueche/freigestellt/thumbs/werk-01.webp" alt="" loading="lazy"></span></button>
+    <div class="k-stash-find" id="k-stash-01" hidden><button class="k-work" style="--size:40px" data-image="/image/Kueche/full/werk-01.webp" aria-label="BDSM Gazpacho Mixer"><img src="/image/Kueche/freigestellt/thumbs/werk-01.webp" alt="BDSM Gazpacho Mixer" loading="lazy"></button></div>
+  </div>
+  <div class="k-drawer" style="--drawer-x:66.875%;--drawer-y:61.750%;--drawer-width:9.097%;--drawer-height:4.862%;--face-size:1099.237% 2056.667%;--face-position:73.568% 64.906%">
+    <button class="k-drawer-toggle" type="button" aria-label="Linke Schublade unter der Theke" aria-expanded="false" aria-controls="k-drawer-02"></button>
+    <div class="k-drawer-tray" id="k-drawer-02" hidden><button class="k-work" style="--size:45px" data-image="/image/Kueche/full/werk-02.webp" aria-label="Dosenbeil"><img src="/image/Kueche/freigestellt/thumbs/werk-02.webp" alt="Dosenbeil" loading="lazy"></button></div>
+  </div>
+  <div class="k-stash" style="--x:10.625%;--y:41.005%;--peek-x:4px;--peek-y:-7px;--peek-angle:10deg">
+    <span class="k-fragment k-foreground" aria-hidden="true" style="--fragment-x:-1.8750cqw;--fragment-y:-0.9722cqw;--fragment-width:4.5139cqw;--fragment-height:3.3333cqw;--fragment-clip:polygon(0 31%,11% 19%,25% 24%,33% 8%,43% 0,57% 5%,65% 27%,79% 13%,94% 25%,100% 48%,92% 84%,74% 100%,20% 98%,4% 80%);--fragment-position:9.164% 42.004%;--fragment-size:2215.385% 1285.417%"></span>
+    <button class="k-stash-toggle" type="button" aria-label="Im Zwiebelkorb nachsehen" aria-expanded="false" aria-controls="k-stash-03"><span class="k-peek" aria-hidden="true"><img src="/image/Kueche/freigestellt/thumbs/werk-03.webp" alt="" loading="lazy"></span></button>
+    <div class="k-stash-find" id="k-stash-03" hidden><button class="k-work" style="--size:61px" data-image="/image/Kueche/full/werk-03.webp" aria-label="Eifixierer"><img src="/image/Kueche/freigestellt/thumbs/werk-03.webp" alt="Eifixierer" loading="lazy"></button></div>
+  </div>
+  <div class="k-drawer k-drawer-small" style="--drawer-x:74.167%;--drawer-y:43.760%;--drawer-width:2.222%;--drawer-height:4.214%;--face-size:4500.000% 2373.077%;--face-position:75.852% 45.685%">
+    <button class="k-drawer-toggle" type="button" aria-label="Linke Gewürzschublade" aria-expanded="false" aria-controls="k-drawer-04"></button>
+    <div class="k-drawer-tray" id="k-drawer-04" hidden><button class="k-work" style="--size:34px" data-image="/image/Kueche/full/werk-04.webp" aria-label="Gabelhacke"><img src="/image/Kueche/freigestellt/thumbs/werk-04.webp" alt="Gabelhacke" loading="lazy"></button></div>
+  </div>
+  <div class="k-stash" style="--x:17.639%;--y:46.677%;--peek-x:9px;--peek-y:-10px;--peek-angle:16deg">
+    <span class="k-fragment k-foreground" aria-hidden="true" style="--fragment-x:-2.3611cqw;--fragment-y:-1.3194cqw;--fragment-width:4.0972cqw;--fragment-height:3.2639cqw;--fragment-clip:polygon(0 39%,18% 21%,38% 11%,63% 5%,85% 5%,100% 18%,92% 42%,82% 47%,74% 75%,59% 100%,29% 81%,30% 69%,3% 63%);--fragment-position:15.930% 47.193%;--fragment-size:2440.678% 1312.766%"></span>
+    <button class="k-stash-toggle" type="button" aria-label="Hinter dem Küchentuch nachsehen" aria-expanded="false" aria-controls="k-stash-05"><span class="k-peek" aria-hidden="true"><img src="/image/Kueche/freigestellt/thumbs/werk-05.webp" alt="" loading="lazy"></span></button>
+    <div class="k-stash-find" id="k-stash-05" hidden><button class="k-work" style="--size:51px" data-image="/image/Kueche/full/werk-05.webp" aria-label="Handschuentferner"><img src="/image/Kueche/freigestellt/thumbs/werk-05.webp" alt="Handschuentferner" loading="lazy"></button></div>
+  </div>
+  <div class="k-stash" style="--x:41.181%;--y:52.026%;--peek-x:-11px;--peek-y:-9px;--peek-angle:-11deg">
+    <span class="k-fragment k-foreground" aria-hidden="true" style="--fragment-x:-3.2639cqw;--fragment-y:-0.8333cqw;--fragment-width:5.9028cqw;--fragment-height:3.5417cqw;--fragment-clip:polygon(0 25%,9% 16%,20% 19%,28% 6%,40% 9%,49% 0,63% 9%,73% 3%,81% 13%,93% 7%,100% 28%,94% 61%,86% 99%,21% 93%,6% 71%);--fragment-position:40.295% 54.594%;--fragment-size:1694.118% 1209.804%"></span>
+    <button class="k-stash-toggle" type="button" aria-label="Im Kartoffelkorb nachsehen" aria-expanded="false" aria-controls="k-stash-06"><span class="k-peek" aria-hidden="true"><img src="/image/Kueche/freigestellt/thumbs/werk-06.webp" alt="" loading="lazy"></span></button>
+    <div class="k-stash-find" id="k-stash-06" hidden><button class="k-work" style="--size:41px" data-image="/image/Kueche/full/werk-06.webp" aria-label="KartoffelScanner"><img src="/image/Kueche/freigestellt/thumbs/werk-06.webp" alt="KartoffelScanner" loading="lazy"></button></div>
+  </div>
+  <div class="k-stash" style="--x:33.125%;--y:73.906%;--peek-x:-3px;--peek-y:5px;--peek-angle:0deg;--peek-cut:inset(2% 38% 7% 53%)">
+    <button class="k-stash-toggle k-stash-clue" type="button" aria-label="Im Schrank unter der linken Arbeitsplatte nachsehen" aria-expanded="false" aria-controls="k-stash-07"><span class="k-peek" aria-hidden="true"><img src="/image/Kueche/freigestellt/thumbs/werk-07.webp" alt="" loading="lazy"></span></button>
+    <div class="k-stash-find" id="k-stash-07" hidden><button class="k-work" style="--size:55px" data-image="/image/Kueche/full/werk-07.webp" aria-label="KirscharomaMicrowave"><img src="/image/Kueche/freigestellt/thumbs/werk-07.webp" alt="KirscharomaMicrowave" loading="lazy"></button></div>
+  </div>
+  <div class="k-drawer k-drawer-small" style="--drawer-x:85.278%;--drawer-y:43.760%;--drawer-width:2.292%;--drawer-height:4.214%;--face-size:4363.636% 2373.077%;--face-position:87.278% 45.685%">
+    <button class="k-drawer-toggle" type="button" aria-label="Rechte Gewürzschublade" aria-expanded="false" aria-controls="k-drawer-08"></button>
+    <div class="k-drawer-tray" id="k-drawer-08" hidden><button class="k-work" style="--size:38px" data-image="/image/Kueche/full/werk-08.webp" aria-label="KnoblauchZZstampfer"><img src="/image/Kueche/freigestellt/thumbs/werk-08.webp" alt="KnoblauchZZstampfer" loading="lazy"></button></div>
+  </div>
+  <div class="k-stash k-cookware k-pot" style="--x:58.472%;--y:52.512%;--peek-x:2px;--peek-y:4px;--peek-angle:7deg;--peek-cut:inset(11% 20% 63% 29%);--fragment-x:-2.4215cqw;--fragment-y:-1.0944cqw;--fragment-width:4.8549cqw;--fragment-height:1.6660cqw">
+    <span class="k-fragment k-clean" aria-hidden="true"><img src="/image/Kueche/deckel-hintergrund.webp" alt=""></span>
+    <span class="k-fragment k-find-mouth" aria-hidden="true"></span>
+    <span class="k-fragment k-object" aria-hidden="true"><img src="/image/Kueche/deckel-ausschnitt.webp" alt=""></span>
+    <button class="k-stash-toggle" type="button" aria-label="Deckel vom Kupfertopf anheben" aria-expanded="false" aria-controls="k-stash-09"><span class="k-peek" aria-hidden="true"><img src="/image/Kueche/freigestellt/thumbs/werk-09.webp" alt="" loading="lazy"></span></button>
+    <div class="k-stash-find" id="k-stash-09" hidden><button class="k-work" style="--size:50px" data-image="/image/Kueche/full/werk-09.webp" aria-label="KuchenformTopf"><img src="/image/Kueche/freigestellt/thumbs/werk-09.webp" alt="KuchenformTopf" loading="lazy"></button></div>
+  </div>
+  <div class="k-stash" style="--x:15.417%;--y:55.916%;--peek-x:-4px;--peek-y:-7px;--peek-angle:-7deg">
+    <span class="k-fragment k-foreground" aria-hidden="true" style="--fragment-x:-1.3889cqw;--fragment-y:-0.9028cqw;--fragment-width:3.4028cqw;--fragment-height:2.7083cqw;--fragment-clip:polygon(2% 12%,32% 2%,46% 10%,54% 3%,87% 6%,96% 15%,100% 77%,90% 95%,10% 98%,1% 81%);--fragment-position:14.522% 57.439%;--fragment-size:2938.776% 1582.051%"></span>
+    <button class="k-stash-toggle k-stash-clue" type="button" aria-label="Hinter den Vorratsgläsern nachsehen" aria-expanded="false" aria-controls="k-stash-10"><span class="k-peek" aria-hidden="true"><img src="/image/Kueche/freigestellt/thumbs/werk-10.webp" alt="" loading="lazy"></span></button>
+    <div class="k-stash-find" id="k-stash-10" hidden><button class="k-work" style="--size:58px" data-image="/image/Kueche/full/werk-10.webp" aria-label="Maissfilterpissoir"><img src="/image/Kueche/freigestellt/thumbs/werk-10.webp" alt="Maissfilterpissoir" loading="lazy"></button></div>
+  </div>
+  <div class="k-stash" style="--x:68.125%;--y:32.901%;--peek-x:7px;--peek-y:-15px;--peek-angle:13deg">
+    <span class="k-fragment k-foreground" aria-hidden="true" style="--fragment-x:-2.2222cqw;--fragment-y:-1.3889cqw;--fragment-width:4.0972cqw;--fragment-height:3.4028cqw;--fragment-clip:polygon(4% 59%,8% 29%,22% 10%,38% 2%,63% 3%,83% 16%,99% 41%,96% 74%,83% 91%,63% 97%,20% 100%,1% 83%);--fragment-position:68.718% 32.218%;--fragment-size:2440.678% 1259.184%"></span>
+    <button class="k-stash-toggle" type="button" aria-label="Hinter den Tellern nachsehen" aria-expanded="false" aria-controls="k-stash-11"><span class="k-peek" aria-hidden="true"><img src="/image/Kueche/freigestellt/thumbs/werk-11.webp" alt="" loading="lazy"></span></button>
+    <div class="k-stash-find" id="k-stash-11" hidden><button class="k-work" style="--size:35px" data-image="/image/Kueche/full/werk-11.webp" aria-label="Melonensieb"><img src="/image/Kueche/freigestellt/thumbs/werk-11.webp" alt="Melonensieb" loading="lazy"></button></div>
+  </div>
+  <div class="k-stash k-stash-below" style="--x:12.014%;--y:29.011%;--peek-x:1px;--peek-y:-4px;--peek-angle:12deg">
+    <span class="k-fragment k-foreground" aria-hidden="true" style="--fragment-x:-2.3611cqw;--fragment-y:-0.6250cqw;--fragment-width:4.1667cqw;--fragment-height:2.3611cqw;--fragment-clip:polygon(0 29%,13% 15%,26% 19%,36% 4%,56% 13%,73% 18%,86% 12%,100% 29%,92% 71%,75% 100%,20% 98%,7% 81%);--fragment-position:10.072% 29.160%;--fragment-size:2400.000% 1814.706%"></span>
+    <button class="k-stash-toggle k-stash-clue" type="button" aria-label="Im oberen Flechtkorb nachsehen" aria-expanded="false" aria-controls="k-stash-12"><span class="k-peek" aria-hidden="true"><img src="/image/Kueche/freigestellt/thumbs/werk-12.webp" alt="" loading="lazy"></span></button>
+    <div class="k-stash-find" id="k-stash-12" hidden><button class="k-work" style="--size:47px" data-image="/image/Kueche/full/werk-12.webp" aria-label="Neonazi Eischlucker"><img src="/image/Kueche/freigestellt/thumbs/werk-12.webp" alt="Neonazi Eischlucker" loading="lazy"></button></div>
+  </div>
+  <div class="k-drawer" style="--drawer-x:76.597%;--drawer-y:61.750%;--drawer-width:8.750%;--drawer-height:4.862%;--face-size:1142.857% 2056.667%;--face-position:83.942% 64.906%">
+    <button class="k-drawer-toggle" type="button" aria-label="Mittlere Schublade unter der Theke" aria-expanded="false" aria-controls="k-drawer-13"></button>
+    <div class="k-drawer-tray" id="k-drawer-13" hidden><button class="k-work" style="--size:42px" data-image="/image/Kueche/full/werk-13.webp" aria-label="Philosophischer Küchenanstoß"><img src="/image/Kueche/freigestellt/thumbs/werk-13.webp" alt="Philosophischer Küchenanstoß" loading="lazy"></button></div>
+  </div>
+  <div class="k-stash" style="--x:84.514%;--y:56.402%;--peek-x:6px;--peek-y:-6px;--peek-angle:11deg">
+    <span class="k-fragment k-foreground" aria-hidden="true" style="--fragment-x:-4.6528cqw;--fragment-y:-1.5278cqw;--fragment-width:6.6667cqw;--fragment-height:2.9167cqw;--fragment-clip:polygon(0 3%,17% 1%,37% 20%,58% 34%,79% 46%,91% 55%,100% 82%,96% 100%,66% 78%,44% 68%,24% 62%,7% 44%);--fragment-position:85.565% 56.696%;--fragment-size:1500.000% 1469.048%"></span>
+    <button class="k-stash-toggle k-stash-clue" type="button" aria-label="Hinter dem Lauch nachsehen" aria-expanded="false" aria-controls="k-stash-14"><span class="k-peek" aria-hidden="true"><img src="/image/Kueche/freigestellt/thumbs/werk-14.webp" alt="" loading="lazy"></span></button>
+    <div class="k-stash-find" id="k-stash-14" hidden><button class="k-work" style="--size:54px" data-image="/image/Kueche/full/werk-14.webp" aria-label="Salzglaslupe"><img src="/image/Kueche/freigestellt/thumbs/werk-14.webp" alt="Salzglaslupe" loading="lazy"></button></div>
+  </div>
+  <div class="k-drawer" style="--drawer-x:86.319%;--drawer-y:61.750%;--drawer-width:8.542%;--drawer-height:4.862%;--face-size:1170.732% 2056.667%;--face-position:94.381% 64.906%">
+    <button class="k-drawer-toggle" type="button" aria-label="Rechte Schublade unter der Theke" aria-expanded="false" aria-controls="k-drawer-15"></button>
+    <div class="k-drawer-tray" id="k-drawer-15" hidden><button class="k-work" style="--size:37px" data-image="/image/Kueche/full/werk-15.webp" aria-label="Salzwasserfilter"><img src="/image/Kueche/freigestellt/thumbs/werk-15.webp" alt="Salzwasserfilter" loading="lazy"></button></div>
+  </div>
+  <div class="k-stash k-cookware k-pan" style="--x:49.167%;--y:56.240%;--peek-x:5px;--peek-y:2px;--peek-angle:-12deg;--peek-cut:inset(5% 18% 59% 42%);--fragment-x:-4.6375cqw;--fragment-y:-0.8806cqw;--fragment-width:8.1882cqw;--fragment-height:2.3542cqw">
+    <span class="k-fragment k-clean" aria-hidden="true"><img src="/image/Kueche/pfanne-hintergrund.webp" alt=""></span>
+    <span class="k-fragment k-object" aria-hidden="true"><img src="/image/Kueche/pfanne-ausschnitt.webp" alt=""></span>
+    <button class="k-stash-toggle" type="button" aria-label="Pfanne kippen und nachsehen" aria-expanded="false" aria-controls="k-stash-16"><span class="k-peek" aria-hidden="true"><img src="/image/Kueche/freigestellt/thumbs/werk-16.webp" alt="" loading="lazy"></span></button>
+    <div class="k-stash-find" id="k-stash-16" hidden><button class="k-work" style="--size:59px" data-image="/image/Kueche/full/werk-16.webp" aria-label="Schüttelpfanne"><img src="/image/Kueche/freigestellt/thumbs/werk-16.webp" alt="Schüttelpfanne" loading="lazy"></button></div>
+  </div>
+  <div class="k-stash" style="--x:78.333%;--y:53.647%;--peek-x:11px;--peek-y:-10px;--peek-angle:12deg">
+    <span class="k-fragment k-foreground" aria-hidden="true" style="--fragment-x:-2.0139cqw;--fragment-y:-1.5278cqw;--fragment-width:4.1667cqw;--fragment-height:3.6111cqw;--fragment-clip:polygon(0 47%,11% 18%,29% 7%,49% 5%,61% 0,78% 17%,86% 43%,99% 59%,90% 82%,72% 100%,25% 95%,10% 80%);--fragment-position:79.638% 54.690%;--fragment-size:2400.000% 1186.538%"></span>
+    <button class="k-stash-toggle k-stash-clue" type="button" aria-label="Hinter dem Kohl auf dem Schneidebrett nachsehen" aria-expanded="false" aria-controls="k-stash-17"><span class="k-peek" aria-hidden="true"><img src="/image/Kueche/freigestellt/thumbs/werk-17.webp" alt="" loading="lazy"></span></button>
+    <div class="k-stash-find" id="k-stash-17" hidden><button class="k-work" style="--size:48px" data-image="/image/Kueche/full/werk-17.webp" aria-label="Walnut Guillotine"><img src="/image/Kueche/freigestellt/thumbs/werk-17.webp" alt="Walnut Guillotine" loading="lazy"></button></div>
+  </div></div></div></div></section>
 <section id="ausstellungen" class="page-section app-section">
   <div class="expos-wrapper">
 
@@ -1829,6 +1980,11 @@ function showSection(id, push=true){
   if(target){
     target.classList.add('active');
     window.scrollTo({top:0, left:0, behavior:'auto'});
+    const kitchenView = target.querySelector('.k-scroll');
+    if (kitchenView && !kitchenView.dataset.opened) {
+      kitchenView.scrollLeft = (kitchenView.scrollWidth - kitchenView.clientWidth) / 2;
+      kitchenView.dataset.opened = 'true';
+    }
   }
   requestAnimationFrame(()=> requestAnimationFrame(()=> layoutAll()));
   if (typeof window.refreshExpoCarousels === 'function') {
@@ -2310,8 +2466,10 @@ async function submitAuctionBid(payload){
   const slides=[...stage.querySelectorAll('.tg-slide')];
   const prev=root.querySelector('.tg-arrow.prev');
   const next=root.querySelector('.tg-arrow.next');
-  const counter=document.getElementById('tg-counter');
+  const counterCurrent=document.getElementById('tg-counter-current');
+  const counterTotal=document.getElementById('tg-counter-total');
   if(!slides.length)return;
+  counterTotal.textContent=slides.length;
 
   let current=0;
   let startX=0,startY=0;
@@ -2367,7 +2525,7 @@ async function submitAuctionBid(payload){
       slide.setAttribute('aria-hidden',d===0?'false':'true');
     });
     prepareImages();
-    if(counter) counter.textContent=(current+1)+' / '+slides.length;
+    counterCurrent.textContent=current+1;
   }
 
   function go(n){
@@ -2421,7 +2579,35 @@ async function submitAuctionBid(payload){
 let artReturnFocus=null;
 function showArt(src,caption){artReturnFocus=document.activeElement;document.body.style.overflow="hidden";const v=document.getElementById('art-view');v.querySelector('img').src=src;v.querySelector('.art-caption').textContent=caption;v.classList.add('open');v.querySelector('button').focus()}
 function hideArt(){const v=document.getElementById('art-view');if(!v.classList.contains('open'))return;v.classList.remove('open');document.body.style.overflow='';artReturnFocus?.focus({preventScroll:true});}
-document.querySelectorAll('[data-kdir]').forEach(b=>b.addEventListener('click',()=>{const r=document.querySelector('.k-scroll');r.scrollBy({left:Number(b.dataset.kdir)*r.clientWidth*.8,behavior:'smooth'})}));
-document.querySelectorAll('.k-work').forEach(b=>b.addEventListener('click',()=>showArt(b.dataset.image,b.getAttribute('aria-label'))));document.getElementById('art-view').addEventListener('click',e=>{if(e.target===e.currentTarget||e.target.tagName==='BUTTON')hideArt()});document.addEventListener('keydown',e=>{if(e.key==='Escape')hideArt()});
+document.querySelectorAll('[data-kdir]').forEach(button => button.addEventListener('click', () => {
+  const room = document.getElementById(button.getAttribute('aria-controls'));
+  const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+  room.scrollBy({left: Number(button.dataset.kdir) * room.clientWidth * .8, behavior});
+}));
+document.querySelectorAll('.k-drawer-toggle, .k-stash-toggle').forEach(toggle => toggle.addEventListener('click', () => {
+  const tray = document.getElementById(toggle.getAttribute('aria-controls'));
+  const open = toggle.getAttribute('aria-expanded') === 'false';
+  toggle.setAttribute('aria-expanded', String(open));
+  tray.hidden = !open;
+}));
+
+let spinningArtwork = false;
+document.querySelectorAll('.k-work').forEach(work => work.addEventListener('click', async () => {
+  if (spinningArtwork) return;
+  spinningArtwork = true;
+  try {
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const spin = work.querySelector('img').animate([
+        { transform: 'perspective(360px) scale(1.12) rotateY(0turn)' },
+        { transform: 'perspective(360px) scale(1.12) rotateY(3turn)' }
+      ], { duration: 540, easing: 'linear' });
+      await spin.finished.catch(() => {});
+    }
+    if (work.getClientRects().length) showArt(work.dataset.image, work.getAttribute('aria-label'));
+  } finally {
+    spinningArtwork = false;
+  }
+}));
+document.getElementById('art-view').addEventListener('click',e=>{if(e.target===e.currentTarget||e.target.tagName==='BUTTON')hideArt()});document.addEventListener('keydown',e=>{if(e.key==='Escape')hideArt()});
 </script></body>
 </html>
